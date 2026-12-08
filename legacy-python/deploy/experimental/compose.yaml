@@ -1,0 +1,20 @@
+# SOLO pruebas locales. No publicar en Internet ni usar datos reales.
+services:
+  altior-sync:
+    build:
+      context: ../..
+      dockerfile: deploy/experimental/Dockerfile
+    environment:
+      ALTIOR_SYNC_DB: /var/lib/altior/sync.db
+      ALTIOR_SYNC_TOKENS: ${ALTIOR_SYNC_TOKENS:?Define un token de pruebas largo y una firma ficticia}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - altior-sync-data:/var/lib/altior
+    restart: "no"
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  altior-sync-data:

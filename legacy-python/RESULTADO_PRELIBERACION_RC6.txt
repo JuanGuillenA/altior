@@ -1,0 +1,10 @@
+ALTIOR RC6 — RESULTADO DE PRELIBERACIÓN
+Fecha: 2026-10-23
+
+[OK] python -m compileall -q app.py altior tests
+[OK] python -m unittest discover -s tests -q — 258 pruebas aprobadas
+[OK] xvfb-run -a python tools/smoke_ui_v52.py — Inicio, Configuración, Expedientes, Escritos, plantillas, IA Jurídica
+
+ALCANCE: pruebas automatizadas en entorno de desarrollo. El smoke test no recorre todos los flujos visuales ni todos los módulos.
+ESTADO DE PUBLICACIÓN: NO AUTORIZADA PARA PRODUCCIÓN.
+BLOQUEOS: revisión de autorización de todos los servicios; cifrado de documentos en reposo y claves; restauración en equipos de destino; servidor y sincronización productiva; integraciones oficiales con proveedores; instaladores firmados/notarizados y clientes móviles nativos; auditoría independiente.

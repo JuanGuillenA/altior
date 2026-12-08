@@ -1,0 +1,13 @@
+ALTIOR v58 — resultados de pruebas
+Fecha: 2026-10-21
+
+python -m compileall -q app.py altior tests
+RESULTADO: APROBADO
+
+python -m unittest discover -s tests -q
+RESULTADO: 227 pruebas aprobadas
+
+xvfb-run -a python tools/smoke_ui_v52.py
+RESULTADO: SMOKE UI V52 OK para Inicio, Configuración, Expedientes, Escritos, plantillas, IA Jurídica.
+
+Alcance: estas pruebas no acreditan que todas las funciones de la especificación maestra estén completas ni que el software esté listo para producción.

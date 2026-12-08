@@ -1,0 +1,125 @@
+{
+  "product": "ALTIOR",
+  "version": "v44",
+  "scope": "development QA only",
+  "static_and_automated_checks_pass": true,
+  "release_allowed": false,
+  "release_blockers": [
+    "API experimental no desplegada ni auditada para producción",
+    "Sincronización integral de documentos y todas las entidades pendiente",
+    "Aplicaciones nativas Android/iOS no incluidas",
+    "Instaladores firmados/notarizados para Windows/macOS pendientes",
+    "Integraciones oficiales requieren credenciales, permisos y pruebas del proveedor",
+    "Auditoría independiente de seguridad y privacidad pendiente"
+  ],
+  "checks": [
+    {
+      "check": "required:app.py",
+      "ok": true
+    },
+    {
+      "check": "required:requirements.txt",
+      "ok": true
+    },
+    {
+      "check": "required:docs/MANUAL_USUARIO_ES.md",
+      "ok": true
+    },
+    {
+      "check": "required:docs/MANUAL_USUARIO_ES.pdf",
+      "ok": true
+    },
+    {
+      "check": "required:docs/MANUAL_USUARIO_ES.docx",
+      "ok": true
+    },
+    {
+      "check": "required:docs/ESTADO_REAL_Y_BLOQUEOS_PRELIBERACION.md",
+      "ok": true
+    },
+    {
+      "check": "required:docs/API_SERVIDOR_EXPERIMENTAL.md",
+      "ok": true
+    },
+    {
+      "check": "required:RELEASE_CHECKLIST_V36.md",
+      "ok": true
+    },
+    {
+      "check": "required:packaging/ALTIOR_windows.iss",
+      "ok": true
+    },
+    {
+      "check": "required:packaging/ALTIOR_mac.spec",
+      "ok": true
+    },
+    {
+      "check": "required:packaging/INSTRUCCIONES_DE_COMPILACION.md",
+      "ok": true
+    },
+    {
+      "check": "required:docs/PLAN_DE_ENTREGA_ESCRITORIO_V37.md",
+      "ok": true
+    },
+    {
+      "check": "required:deploy/experimental/Dockerfile",
+      "ok": true
+    },
+    {
+      "check": "required:deploy/experimental/compose.yaml",
+      "ok": true
+    },
+    {
+      "check": "required:deploy/experimental/README.md",
+      "ok": true
+    },
+    {
+      "check": "required:tests/test_sync_end_to_end.py",
+      "ok": true
+    },
+    {
+      "check": "required:altior/sync_files.py",
+      "ok": true
+    },
+    {
+      "check": "required:tests/test_sync_files_client.py",
+      "ok": true
+    },
+    {
+      "check": "required:docs/ARCHIVOS_SYNC_CLIENTE_EXPERIMENTAL_V41.md",
+      "ok": true
+    },
+    {
+      "check": "required:tests/test_sync_document_integration.py",
+      "ok": true
+    },
+    {
+      "check": "required:tests/test_sync_document_download.py",
+      "ok": true
+    },
+    {
+      "check": "required:docs/ARCHIVOS_SYNC_DOCUMENTOS_V43.md",
+      "ok": true
+    },
+    {
+      "check": "required:docs/ENDURECIMIENTO_API_V44.md",
+      "ok": true
+    },
+    {
+      "check": "no_database_or_private_key_files",
+      "ok": true,
+      "found": []
+    },
+    {
+      "check": "python_compile",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "check": "unit_tests",
+      "ok": true,
+      "detail": "........................................................................................................................................................................................................\n----------------------------------------------------------------------\nRan 200 tests in 7.744s\n\nOK\n"
+    }
+  ],
+  "warning": "Este informe no sustituye pruebas manuales, auditoría independiente ni pruebas en los sistemas destino."
+}

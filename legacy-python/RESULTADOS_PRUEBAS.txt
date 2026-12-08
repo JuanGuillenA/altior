@@ -1,0 +1,9 @@
+ALTIOR v44 — resultados de verificación
+
+Comando: python -m unittest discover -s tests
+Resultado: 200 pruebas superadas.
+Compilación: python -m py_compile app.py altior/*.py — superada.
+Preliberación automatizada: static_and_automated_checks_pass=true.
+Liberación a producción: NO autorizada. Consultar RESULTADO_PRELIBERACION.json y docs/ESTADO_REAL_Y_BLOQUEOS_PRELIBERACION.md.
+
+Estas pruebas automatizadas no sustituyen pruebas manuales en Windows/macOS/Android/iOS, pruebas de proveedor, pruebas de recuperación ni auditoría independiente.

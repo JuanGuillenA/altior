@@ -1,0 +1,7 @@
+ALTIOR v60 — resultados de verificación
+Fecha: 2026-10-21
+Compilación: OK
+Pruebas unitarias: 231 aprobadas
+Smoke UI: OK (pantallas cubiertas por tools/smoke_ui_v52.py)
+OCR real en macOS/Windows: no verificado
+Estado: versión de desarrollo; no es final

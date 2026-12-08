@@ -1,0 +1,8 @@
+ALTIOR RC8 — RESULTADO DE PRELIBERACIÓN
+
+Compilación: APROBADA
+Pruebas full_backups: 6 APROBADAS
+Suite completa: 264 APROBADAS
+Smoke UI: APROBADO en Inicio, Configuración, Expedientes, Escritos, plantillas e IA Jurídica
+
+Alcance: los resultados corresponden al entorno de desarrollo disponible. No certifican seguridad integral, integraciones productivas, compatibilidad universal ni estado final comercial.

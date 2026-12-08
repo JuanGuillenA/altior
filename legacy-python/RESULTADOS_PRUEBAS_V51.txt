@@ -1,0 +1,19 @@
+ALTIOR v51 — resultados de validación de esta revisión
+Fecha: 2026-10-21
+
+- Compilación sintáctica de app.py: APROBADA.
+- Suite automatizada: 205 pruebas aprobadas.
+- Smoke test de interfaz con servidor gráfico virtual: APROBADO.
+  * Render de Inicio con calendario mensual.
+  * Render de 26 módulos del menú.
+  * Render de Configuración con nombre de firma.
+  * Render del indicador de correo recibido registrado localmente.
+  * Render de Expedientes.
+  * Navegación atrás funcional entre módulos.
+- Persistencia de nombre de firma y ruta de logotipo: test de servicio aprobado.
+
+Alcance de esta revisión:
+- Ajustes de interfaz: marca/logotipo, paleta visual, restablecimiento de colores, navegación y calendario principal.
+- Selectores visuales de fecha añadidos a formularios seleccionados.
+- El resto de módulos y las integraciones externas deben validarse individualmente; las pruebas de dominio no demuestran que cada función visual o servicio externo esté completamente integrado.
+- No es una liberación comercial, no hay instalador nativo firmado/notarizado generado en este paquete, y no debe utilizarse con datos jurídicos sensibles.

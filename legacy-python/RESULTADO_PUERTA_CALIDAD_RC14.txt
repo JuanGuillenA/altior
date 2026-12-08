@@ -1,0 +1,27 @@
+ALTIOR · AUDITORÍA ESTÁTICA DE PRELIBERACIÓN
+[OK] Versión única de candidata: app.py
+[OK] Sin etiquetas antiguas en ventana principal: app.py
+[OK] Módulos declarados con referencia de navegación: 26 declarados; sin referencia: []
+[OK] Advertencia de seguridad visible: pie de la aplicación
+[OK] Operaciones públicas de servicios con permiso explícito: sin protección explícita: []
+[OK] Reconciliación de sincronización protegida por rol: apply_reviewed / list_conflicts / resolve_conflict
+[OK] Cifrado de binarios documentales y clave en respaldo integral: AES-GCM por archivo; clave incluida solo en respaldo cifrado
+[OK] Cifrado de cuerpos de escritos y versiones: cifrado autenticado de body/body_html; búsqueda funcional tras descifrado autorizado
+[OK] Almacén seguro del SO exigido por lanzadores de escritorio: Keychain/credenciales del SO; falla cerrada si no hay backend
+[OK] Error de inicio documental comunicado sin regenerar clave: mensaje visible de fallo seguro
+[OK] Compilación Python actual: compileall OK
+[OK] Suite unitaria completa: ----------------------------------------------------------------------
+Ran 278 tests in 10.360s
+
+OK
+[OK] Recorrido de interfaz de los módulos: SMOKE UI V52: OK (Inicio, Configuración, Expedientes, Escritos, plantillas, IA Jurídica)
+
+BLOQUEOS DE PRODUCCIÓN QUE REQUIEREN VALIDACIÓN REAL:
+- No se verificó en este entorno OAuth real para Gmail/Microsoft ni envío/recepción de correo.
+- No se verificó conexión oficial de SATJE ni API productiva de WhatsApp Business.
+- No se verificó facturación electrónica SRI real ni firma electrónica criptográficamente validada.
+- No se desplegó ni sometió a pruebas de recuperación un servidor de sincronización de producción.
+- No se ha validado cifrado de todos los datos en reposo ni almacenamiento de claves en el almacén seguro del sistema operativo; faltan auditoría independiente y controles de autorización de extremo a extremo.
+- No se generaron binarios nativos firmados/notarizados para macOS/Windows ni clientes Android/iOS.
+
+Resultado estático: 13/13 comprobaciones. Esto no declara el producto listo para producción.

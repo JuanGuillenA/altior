@@ -1,0 +1,8 @@
+ALTIOR v49 — resultados de comprobaciones automatizadas
+Fecha: 2026-10-21
+
+- Compilación sintáctica: python -m py_compile app.py altior/*.py — CORRECTA.
+- Suite completa: python -m unittest discover -s tests -q — 204 pruebas, OK.
+- Verificación de lanzamiento gráfico real en macOS/Windows: pendiente de ejecutar en los sistemas destino.
+- Instalador nativo firmado/notarizado: no generado en este entorno Linux.
+- No se certifica la producción. La API y los proveedores externos requieren despliegue, credenciales y pruebas específicas.

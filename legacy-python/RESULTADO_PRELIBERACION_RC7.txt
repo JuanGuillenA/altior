@@ -1,0 +1,21 @@
+ALTIOR · AUDITORÍA ESTÁTICA DE PRELIBERACIÓN
+[OK] Versión única de candidata: app.py
+[OK] Sin etiquetas antiguas en ventana principal: app.py
+[OK] Módulos declarados con referencia de navegación: 26 declarados; sin referencia: []
+[OK] Advertencia de seguridad visible: pie de la aplicación
+[OK] Compilación Python actual: compileall OK
+[OK] Suite unitaria completa: ----------------------------------------------------------------------
+Ran 263 tests in 11.918s
+
+OK
+[OK] Recorrido de interfaz de los módulos: SMOKE UI V52: OK (Inicio, Configuración, Expedientes, Escritos, plantillas, IA Jurídica)
+
+BLOQUEOS DE PRODUCCIÓN QUE REQUIEREN VALIDACIÓN REAL:
+- No se verificó en este entorno OAuth real para Gmail/Microsoft ni envío/recepción de correo.
+- No se verificó conexión oficial de SATJE ni API productiva de WhatsApp Business.
+- No se verificó facturación electrónica SRI real ni firma electrónica criptográficamente validada.
+- No se desplegó ni sometió a pruebas de recuperación un servidor de sincronización de producción.
+- No se verificaron cifrado de datos en reposo, auditoría independiente ni controles de autorización de extremo a extremo.
+- No se generaron binarios nativos firmados/notarizados para macOS/Windows ni clientes Android/iOS.
+
+Resultado estático: 7/7 comprobaciones. Esto no declara el producto listo para producción.

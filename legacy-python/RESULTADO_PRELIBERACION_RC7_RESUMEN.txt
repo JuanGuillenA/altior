@@ -1,0 +1,10 @@
+ALTIOR RC7 - RESULTADOS EJECUTADOS
+Fecha: 2026-10-23
+
+[OK] Compilación: python -m compileall -q app.py altior tests
+[OK] Suite completa: 263 pruebas aprobadas (python -m unittest discover -s tests -q)
+[OK] Prueba de interfaz: Inicio, Configuración, Expedientes, Escritos, plantillas e IA Jurídica
+[OK] Puerta estática: 7/7 comprobaciones
+
+LIMITACIÓN IMPORTANTE
+La prueba visual no recorre todas las operaciones de los 26 módulos. Los resultados automáticos no acreditan conexiones productivas, cifrado de documentos en reposo, seguridad integral ni instaladores nativos. Esta candidata no está autorizada para uso comercial ni expedientes reales.

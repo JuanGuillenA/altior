@@ -1,0 +1,16 @@
+ALTIOR v63 — Resultados de pruebas
+Fecha: 2026-10-21
+
+Compilación:
+  python -m compileall -q app.py altior tests
+  Resultado: APROBADA
+
+Pruebas automatizadas:
+  python -m unittest discover -s tests -q
+  Resultado: 239 pruebas aprobadas
+
+Prueba de interfaz existente:
+  xvfb-run -a python tools/smoke_ui_v52.py
+  Resultado: SMOKE UI V52: OK (Inicio, Configuración, Expedientes, Escritos, plantillas, IA Jurídica)
+
+Nota: el smoke test no cubre el flujo de importación de la Biblioteca Jurídica.

@@ -1,0 +1,1 @@
+SMOKE UI V52: OK (Inicio, Configuración, Expedientes, Escritos, plantillas, IA Jurídica)

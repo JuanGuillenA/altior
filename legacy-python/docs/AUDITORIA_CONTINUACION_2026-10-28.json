@@ -1,0 +1,31 @@
+{
+  "product": "ALTIOR",
+  "version": "0.68.0-rc14",
+  "review_date": "2026-10-28",
+  "environment": "Linux review environment",
+  "unit_tests": {
+    "status": "passed",
+    "count": 278
+  },
+  "python_compile": "passed",
+  "pre_release_check": {
+    "qa_passed": true,
+    "release_allowed": false
+  },
+  "release_gate": {
+    "static_checks": "13/13",
+    "ui_smoke": "passed under Xvfb",
+    "strict_release_exit_code": 1
+  },
+  "native_installers": {
+    "macos": "not built here",
+    "windows": "not built here"
+  },
+  "mobile": {
+    "android_ios": "not included; separate native client required"
+  },
+  "production_integrations": "not validated; provider credentials/permissions required",
+  "production_sync": "not deployed; experimental only",
+  "independent_security_audit": "pending",
+  "commercial_release_allowed": false
+}

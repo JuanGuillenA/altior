@@ -1,0 +1,7 @@
+ALTIOR v62 — resultados de verificación
+
+Compilación: python -m compileall -q app.py altior tests — APROBADA
+Pruebas unitarias: python -m unittest discover -s tests -q — 236 APROBADAS
+Prueba de interfaz: xvfb-run -a python tools/smoke_ui_v52.py — APROBADA en las pantallas cubiertas
+
+Nota: la prueba de interfaz existente se denomina smoke_ui_v52.py y no constituye cobertura integral de toda la aplicación.

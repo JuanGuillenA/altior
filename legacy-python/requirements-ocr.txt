@@ -1,0 +1,5 @@
+# Dependencias Python opcionales para OCR de PDF escaneados
+pdf2image>=1.17.0
+pytesseract>=0.3.10
+# Requiere además Tesseract OCR con idiomas spa y eng, y Poppler instalados en el sistema.
+# Estas herramientas externas no se instalan automáticamente con este archivo.

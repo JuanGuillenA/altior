@@ -1,0 +1,7 @@
+ALTIOR v50 — PAQUETE DE PRUEBAS
+
+MAC: Ejecuta bash INSTALAR_MAC.command. Luego abre ~/Applications/ALTIOR-Pruebas-v50.command
+WINDOWS: Ejecuta INSTALAR_WINDOWS.bat y después INICIAR_WINDOWS.bat.
+
+Para crear paquetes nativos firmados, consulta packaging/INSTRUCCIONES_DE_COMPILACION.md y docs/CONEXIONES_Y_CREDENCIALES_PENDIENTES_V50.md.
+No usar con expedientes reales ni datos confidenciales. La instalación local no es una liberación comercial.

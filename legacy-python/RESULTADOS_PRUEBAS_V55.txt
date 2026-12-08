@@ -1,0 +1,7 @@
+ALTIOR v55 — resultados de verificación
+
+- python -m compileall -q app.py altior tests: APROBADO
+- python -m unittest discover -s tests -q: APROBADO (218 pruebas)
+- xvfb-run -a python tools/smoke_ui_v52.py: APROBADO (pantallas cubiertas por el script existente)
+
+Alcance: pruebas automatizadas del prototipo. No equivalen a certificación de seguridad, integración externa ni validación de instalación nativa en macOS/Windows.

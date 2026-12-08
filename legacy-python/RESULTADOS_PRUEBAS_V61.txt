@@ -1,0 +1,7 @@
+ALTIOR v61 — resultados de verificación
+
+Compilación: python -m compileall -q app.py altior tests — APROBADA.
+Pruebas automatizadas: python -m unittest discover -s tests -q — 234 pruebas aprobadas.
+Prueba de interfaz: xvfb-run -a python tools/smoke_ui_v52.py — APROBADA para las pantallas cubiertas por el test.
+
+Las pruebas no sustituyen validación manual completa en macOS/Windows, pruebas de integraciones externas, auditoría de seguridad ni pruebas de recuperación. Esta versión no está autorizada para producción con datos sensibles.

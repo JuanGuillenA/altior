@@ -1,0 +1,17 @@
+ALTIOR RC9 — RESULTADO DE PRELIBERACIÓN
+Fecha de verificación: 2026-10-23
+
+Puerta estática: 8/8 comprobaciones aprobadas.
+- Versión única de candidata: OK
+- Sin etiquetas antiguas en ventana principal: OK
+- 26 módulos con referencia de navegación: OK
+- Advertencia de seguridad visible: OK
+- Operaciones públicas de servicios con permiso explícito: OK
+- Compilación Python: OK
+- Suite unitaria: 266 pruebas aprobadas
+- Recorrido visual disponible: OK (SMOKE UI V52)
+
+Pruebas adicionales de autorización: 7/7 aprobadas.
+
+ALCANCE Y LÍMITES
+Este resultado no es una auditoría independiente ni declara la aplicación lista para producción. No están verificadas las integraciones productivas, el despliegue real de sincronización, el cifrado de todos los documentos en reposo, los binarios nativos firmados ni los clientes móviles.

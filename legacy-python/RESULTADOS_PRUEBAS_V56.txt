@@ -1,0 +1,7 @@
+ALTIOR v56 — resultados de verificación
+Fecha: 2026-10-21
+Compilación: OK (python -m compileall -q app.py altior tests)
+Suite automatizada: OK (223 pruebas)
+Prueba de humo UI: OK (pantallas cubiertas por tools/smoke_ui_v52.py)
+Alcance nuevo probado: importación TXT, HTML, DOCX; rechazo explícito de PDF no soportado; archivo inexistente/vacío.
+Limitación: la prueba de humo usa script existente con nombre v52 y no valida todas las pantallas.
