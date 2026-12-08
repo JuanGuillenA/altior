@@ -1,14 +1,15 @@
 # Progreso de la demostración del viernes 11 de diciembre de 2026
 
 Documento vivo para que cualquier sesión pueda continuar sin perder contexto.
-El plan aprobado por Juan (8 de diciembre) tiene cuatro etapas; se detiene al final de cada una para
-su revisión. Juan hace los commits desde GitHub Desktop: aquí no se hacen commits ni push.
+El plan aprobado por Juan (8 de diciembre), con todos sus ajustes, está en `docs/plan-demo-viernes.md`.
+Tiene cuatro etapas; se detiene al final de cada una para su revisión. Juan hace los commits desde
+GitHub Desktop: aquí no se hacen commits ni push.
 
 ## Estado
 
 | Etapa | Estado |
 |---|---|
-| 1. Base, Docker, sistema de diseño y CI | Terminada; pendiente de revisión de Juan |
+| 1. Base, Docker, sistema de diseño y CI | Aprobada por Juan y commiteada (`cc7b592`, 8 de diciembre) |
 | 2. Cuentas, despachos, seguridad y superadministrador | Pendiente |
 | 3. Clientes, expedientes, agenda, tareas, honorarios e inicio | Pendiente |
 | 4. Pulido, datos de demostración y guion | Pendiente |
