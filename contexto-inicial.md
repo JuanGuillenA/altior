@@ -1,4 +1,4 @@
-# Contexto inicial del proyecto Altiir
+# Contexto inicial del proyecto Altior
 
 Resumen de la conversación de planificación entre Juan y Claude (chat), el 7 de noviembre de 2026.
 Sirve para que Claude Code empiece con el mismo contexto. Las decisiones técnicas y las reglas
@@ -8,9 +8,15 @@ competencia, riesgos, estimaciones y plan.
 > Las notas del abogado son apuntes tomados de una conversación: **no están validadas**.
 > Lo ambiguo está marcado como POR DEFINIR y se resuelve con él después de la auditoría.
 
+> **Actualización (8 de diciembre de 2026):** varias decisiones de este documento quedaron superadas
+> por `docs/especificacion/decisiones-v1.md`, que manda cuando no coinciden: producción en una nube con
+> autoescalado (no el servidor del conocido de Juan), almacenamiento de objetos del proveedor (no
+> MinIO), clave maestra en el KMS del proveedor, solo web responsiva, solo Ecuador, alcance v1/fase 2
+> y pasarelas de pago. Este documento se conserva como registro de la planificación inicial.
+
 ## 1. Notas del abogado por módulo
 
-Nombre del producto: Altiir (el repositorio se llama `altior`).
+Nombre del producto: Altior.
 
 | Módulo | Lo que pidió |
 |---|---|
@@ -40,7 +46,7 @@ Otros puntos: el diseño actual del prototipo es feo y debe ser claro y útil; l
   facturación, contabilidad del despacho ni fondos de terceros.
 - **MyCase:** gestión de despacho para EE. UU. y Canadá (casos, clientes, facturación, contabilidad
   fiduciaria, pagos en línea, documentos, tiempo). Sin contenido ni reglas de Ecuador.
-- **Diferenciador de Altiir:** gestión del despacho + biblioteca + integraciones locales (SATJE, SRI,
+- **Diferenciador de Altior:** gestión del despacho + biblioteca + integraciones locales (SATJE, SRI,
   firma electrónica, WhatsApp) + plazos y términos ecuatorianos, en un solo producto.
 
 ## 3. Riesgos y dudas técnicas conocidas

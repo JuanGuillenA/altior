@@ -1,2 +1,2 @@
-# altior
+# Altior
 Software de gestión jurídica

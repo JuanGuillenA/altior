@@ -21,6 +21,8 @@ sobre sus contradicciones (30 de noviembre de 2026). El original está en
 
 ## 2. Alcance de la versión 1
 
+"v1 ampliada" es una segunda entrega, después de la v1 y antes de la fase 2.
+
 | Módulo | Versión |
 |---|---|
 | Inicio (panel del día) | v1 |
@@ -33,6 +35,7 @@ sobre sus contradicciones (30 de noviembre de 2026). El original está en
 | Gmail | v1 (alcance por la decisión 5) |
 | Notificaciones internas y por correo | v1 |
 | Suscripción y planes | v1 |
+| Panel del superadministrador (plataforma) | v1 |
 | Fondos de terceros | v1 ampliada |
 | Reportes en Excel y PDF | v1 ampliada |
 | Contabilidad básica (ingresos y egresos, solo administrador) | v1 ampliada |
@@ -50,6 +53,7 @@ sobre sus contradicciones (30 de noviembre de 2026). El original está en
 
 - Planes: Independiente (1 usuario), Firma/Estudio (5 a 10 usuarios) y Corporativo (usuarios ilimitados, API y automatizaciones). Precios POR DEFINIR.
 - Prueba gratuita de 7 días sin tarjeta.
+- Registro de despachos (v1): autoregistro. Un despacho se registra solo, verifica su correo y queda "en prueba" 7 días; al vencer sin pago pasa a "suspendido". Quien lo registra queda como su primer administrador (propuesto). Protección contra registros abusivos: verificación de correo y límite de registros por dirección IP. El superadministrador también puede crear despachos a mano (§4).
 - Cobro recurrente con tarjeta y por transferencia. Pasarela local (Kushki o PayPhone) y Stripe para el exterior: POR DEFINIR cuál entra en v1.
 - Meta: 10 a 25 despachos en los primeros 6 meses.
 - El administrador del despacho crea los usuarios dentro del cupo de su plan.
@@ -72,7 +76,15 @@ Roles: superadministrador (plataforma), administrador del despacho, abogado y as
 - Visibilidad de expedientes configurable por el administrador: todo el despacho o solo los asignados.
 - Expediente marcable como "Confidencial / Restringido": visible solo para usuarios autorizados.
 - Salida de un abogado: se desactiva su acceso y sus casos se reasignan en bloque, conservando historial y auditoría.
-- El superadministrador ve solo datos de la cuenta (despachos, planes, uso) y administra la biblioteca global. Nunca ve clientes ni expedientes.
+
+### Panel del superadministrador (plataforma) — v1
+
+- El superadministrador está por encima de los administradores de todos los despachos. Puede haber más de uno (no es solo Juan).
+- Además del autoregistro (§3), crea despachos a mano y su primer administrador, asigna plan y cupo de usuarios, y administra la biblioteca global.
+- Puede cambiar cualquier estado de un despacho: en prueba, activo, suspendido (acceso bloqueado, datos intactos), dado de baja (empiezan los 60 días de gracia con exportación y luego el borrado) y reactivado durante la gracia.
+- Ve solo datos de la cuenta: estado, plan, usuarios usados, almacenamiento y pagos de la suscripción. Nunca ve clientes, expedientes ni documentos.
+- Cada acción suya pide confirmación y 2FA, queda en la auditoría y avisa por correo al administrador del despacho (propuesto).
+- Dar de baja pide una segunda confirmación escribiendo el nombre del despacho.
 
 ## 5. Clientes y expedientes
 
