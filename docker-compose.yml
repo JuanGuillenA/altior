@@ -1,0 +1,104 @@
+# Entorno local de Altior. Se levanta todo con:  docker compose up --build
+# Los valores sensibles vienen de .env (copia de .env.example); si falta alguno, Compose se detiene con un aviso.
+# Todos los puertos se publican solo en 127.0.0.1: nada queda expuesto a la red local.
+name: altior
+
+services:
+  postgres:
+    image: postgres:18.7-alpine
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_CONTRASENA:?Define POSTGRES_CONTRASENA en .env}
+      ALTIOR_BD_PROPIETARIO_CONTRASENA: ${ALTIOR_BD_PROPIETARIO_CONTRASENA:?Define ALTIOR_BD_PROPIETARIO_CONTRASENA en .env}
+      ALTIOR_BD_APP_CONTRASENA: ${ALTIOR_BD_APP_CONTRASENA:?Define ALTIOR_BD_APP_CONTRASENA en .env}
+    volumes:
+      - datos-postgres:/var/lib/postgresql
+      - ./docker/postgres/01-roles.sh:/docker-entrypoint-initdb.d/01-roles.sh:ro
+    ports:
+      - "127.0.0.1:55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d altior"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.57
+    command: server -dir=/data -s3 -s3.port=8333 -master.telemetry=false
+    environment:
+      AWS_ACCESS_KEY_ID: ${ALTIOR_S3_CLAVE_ACCESO:?Define ALTIOR_S3_CLAVE_ACCESO en .env}
+      AWS_SECRET_ACCESS_KEY: ${ALTIOR_S3_CLAVE_SECRETA:?Define ALTIOR_S3_CLAVE_SECRETA en .env}
+    volumes:
+      - datos-seaweedfs:/data
+    ports:
+      - "127.0.0.1:8333:8333"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8333/healthz || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+    environment:
+      MP_MAX_MESSAGES: 500
+    ports:
+      - "127.0.0.1:8025:8025"
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+      ALTIOR_BD_URL: jdbc:postgresql://postgres:5432/altior
+      ALTIOR_BD_APP_CONTRASENA: ${ALTIOR_BD_APP_CONTRASENA:?Define ALTIOR_BD_APP_CONTRASENA en .env}
+      ALTIOR_BD_PROPIETARIO_CONTRASENA: ${ALTIOR_BD_PROPIETARIO_CONTRASENA:?Define ALTIOR_BD_PROPIETARIO_CONTRASENA en .env}
+      ALTIOR_SMTP_HOST: mailpit
+      ALTIOR_SMTP_PUERTO: 1025
+    depends_on:
+      postgres:
+        condition: service_healthy
+      seaweedfs:
+        condition: service_healthy
+      mailpit:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8081:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:8080/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 40s
+
+  frontend:
+    build: ./frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/salud || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+
+volumes:
+  datos-postgres:
+  datos-seaweedfs:

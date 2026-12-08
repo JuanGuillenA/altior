@@ -64,8 +64,9 @@ docker-compose.yml
 
 ## Comandos
 
-POR DEFINIR hasta que exista el código. Cuando existan, documentar aquí:
-levantar el entorno, correr pruebas del backend, correr pruebas del frontend, compilar, migrar la base de datos.
+- Levantar todo (la primera vez: `cp .env.example .env` y llenar los valores): `docker compose up --build` → app en http://localhost:8080 y Mailpit en http://localhost:8025. Apagar: `docker compose down` (con `-v` borra los datos locales).
+- Backend: `cd backend && ./mvnw verify` compila y prueba (necesita Docker: PostgreSQL 18 con Testcontainers). Flyway migra la base al arrancar el backend.
+- Frontend (Node 26, `nvm use`): `cd frontend && npm ci && npm run lint && npm run typecheck && npm test && npm run build`. Desarrollo: `npm run dev`, con proxy de `/api` al backend en 127.0.0.1:8081.
 
 ## Reglas no negociables
 

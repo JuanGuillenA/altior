@@ -1,0 +1,241 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Sistema de diseño de Altior.
+ * Base: azul marino profundo, blanco y grises fríos. Acento: dorado suave, solo para lo importante.
+ * Estados: rojo (vencido), ámbar (próximo) y verde (pagado).
+ * El modo oscuro tiene su propia paleta: superficies escalonadas en azul noche y el dorado como color principal.
+ */
+
+@theme inline {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-superficie: var(--superficie);
+  --color-dorado: var(--dorado);
+  --color-dorado-texto: var(--dorado-texto);
+  --color-dorado-suave: var(--dorado-suave);
+  --color-vencido: var(--vencido);
+  --color-vencido-fondo: var(--vencido-fondo);
+  --color-vencido-borde: var(--vencido-borde);
+  --color-proximo: var(--proximo);
+  --color-proximo-fondo: var(--proximo-fondo);
+  --color-proximo-borde: var(--proximo-borde);
+  --color-pagado: var(--pagado);
+  --color-pagado-fondo: var(--pagado-fondo);
+  --color-pagado-borde: var(--pagado-borde);
+
+  --shadow-tarjeta: var(--sombra-tarjeta);
+  --shadow-elevada: var(--sombra-elevada);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+:root {
+  --radius: 0.625rem;
+
+  --background: #f4f6f9;
+  --foreground: #0e1a2b;
+  --superficie: #fbfcfd;
+  --card: #ffffff;
+  --card-foreground: #0e1a2b;
+  --popover: #ffffff;
+  --popover-foreground: #0e1a2b;
+  --primary: #1b3a6b;
+  --primary-foreground: #ffffff;
+  --secondary: #edf1f6;
+  --secondary-foreground: #13294b;
+  --muted: #edf1f6;
+  --muted-foreground: #586477;
+  --accent: #edf1f6;
+  --accent-foreground: #0e1a2b;
+  --destructive: #b42318;
+  --border: #e1e6ed;
+  --input: #d3dae5;
+  --ring: #1b3a6b;
+
+  --chart-1: #1b3a6b;
+  --chart-2: #c5a253;
+  --chart-3: #5b7db1;
+  --chart-4: #94a3b8;
+  --chart-5: #2f4f7f;
+
+  --sidebar: #0b1b33;
+  --sidebar-foreground: #b6c2d4;
+  --sidebar-primary: #c5a253;
+  --sidebar-primary-foreground: #0b1b33;
+  --sidebar-accent: #132a4a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #182d4c;
+  --sidebar-ring: #c5a253;
+
+  --dorado: #c5a253;
+  --dorado-texto: #8c6d1f;
+  --dorado-suave: #f8f2e4;
+
+  --vencido: #b42318;
+  --vencido-fondo: #fef3f2;
+  --vencido-borde: #fecdca;
+  --proximo: #b54708;
+  --proximo-fondo: #fffaeb;
+  --proximo-borde: #fedf89;
+  --pagado: #067647;
+  --pagado-fondo: #ecfdf3;
+  --pagado-borde: #abefc6;
+
+  --sombra-tarjeta: 0 1px 2px rgb(14 26 43 / 0.04), 0 1px 3px rgb(14 26 43 / 0.05);
+  --sombra-elevada: 0 2px 4px rgb(14 26 43 / 0.04), 0 12px 24px -6px rgb(14 26 43 / 0.12);
+}
+
+.dark {
+  --background: #0a111c;
+  --foreground: #e6ebf2;
+  --superficie: #0c1420;
+  --card: #0f1826;
+  --card-foreground: #e6ebf2;
+  --popover: #121c2c;
+  --popover-foreground: #e6ebf2;
+  --primary: #d2b26a;
+  --primary-foreground: #17120a;
+  --secondary: #182335;
+  --secondary-foreground: #e6ebf2;
+  --muted: #152031;
+  --muted-foreground: #95a3b8;
+  --accent: #172235;
+  --accent-foreground: #e6ebf2;
+  --destructive: #f97066;
+  --border: #1d293b;
+  --input: #27354b;
+  --ring: #d2b26a;
+
+  --chart-1: #7fa2d6;
+  --chart-2: #d2b26a;
+  --chart-3: #4c6a99;
+  --chart-4: #64748b;
+  --chart-5: #a8bedf;
+
+  --sidebar: #070c15;
+  --sidebar-foreground: #a9b5c7;
+  --sidebar-primary: #d2b26a;
+  --sidebar-primary-foreground: #0a111c;
+  --sidebar-accent: #111b2b;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #141f30;
+  --sidebar-ring: #d2b26a;
+
+  --dorado: #d2b26a;
+  --dorado-texto: #e0c48a;
+  --dorado-suave: #231e12;
+
+  --vencido: #f97066;
+  --vencido-fondo: #2a1416;
+  --vencido-borde: #5c2226;
+  --proximo: #fdb022;
+  --proximo-fondo: #2a1f0c;
+  --proximo-borde: #5a3f12;
+  --pagado: #47cd89;
+  --pagado-fondo: #0d2419;
+  --pagado-borde: #1a4a33;
+
+  --sombra-tarjeta: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 1px 2px rgb(0 0 0 / 0.4);
+  --sombra-elevada: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 16px 32px -8px rgb(0 0 0 / 0.6);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply tracking-tight text-balance;
+  }
+
+  ::selection {
+    background-color: color-mix(in srgb, var(--dorado) 30%, transparent);
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+
+  .sin-transiciones,
+  .sin-transiciones * {
+    transition: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility cifras {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11", "tnum";
+}
+
+@utility etiqueta-seccion {
+  @apply text-[0.6875rem] font-semibold tracking-[0.08em] text-muted-foreground uppercase;
+}

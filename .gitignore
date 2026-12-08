@@ -26,6 +26,7 @@ replay_pid*
 # Secretos y certificados (nunca subir)
 .env
 .env.*
+!.env.example
 *.p12
 *.pfx
 *.pem
